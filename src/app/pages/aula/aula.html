@@ -1,1 +1,37 @@
-<p>aula works!</p>
+@if (aula(); as a) {
+  <div class="back-link mb-md">
+    <button class="btn btn-outline" (click)="voltar()">← Voltar</button>
+  </div>
+
+  <div class="aula-header mb-md">
+    <h2>{{ a.titulo }}</h2>
+  </div>
+
+  <div class="video-container mb-lg">
+    <div class="video-player">
+      <div class="play-button">▶</div>
+      <p class="video-overlay-text">Vídeo protegido exclusivo para o portal (Mock)</p>
+    </div>
+  </div>
+
+  <div class="aula-content">
+    <div class="card p-lg">
+      <h3 class="mb-sm">Sobre esta aula</h3>
+      <p>
+        Nesta sessão, mergulhamos nas nuances descritas no título "{{ a.titulo }}". 
+        Acompanhe os códigos demonstrados e certifique-se de realizar os exercícios recomendados. 
+        O Vibe Coding baseia-se na prática contínua utilizando as IAs gerativas como suas parceiras.
+      </p>
+      
+      <div class="aula-actions mt-lg">
+        <button class="btn btn-primary" (click)="voltar()">Marcar como Concluída</button>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="error-state text-center">
+    <h2>Aula não encontrada</h2>
+    <p>O conteúdo que você está procurando não existe ou foi movido.</p>
+    <a routerLink="/modulos" class="btn mt-md">Ver todos os módulos</a>
+  </div>
+}

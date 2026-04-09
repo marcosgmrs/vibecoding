@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { GlossarioService } from '../../services/glossario';
 
 @Component({
   selector: 'app-glossario',
@@ -6,4 +7,7 @@ import { Component } from '@angular/core';
   templateUrl: './glossario.html',
   styleUrl: './glossario.css',
 })
-export class Glossario {}
+export class Glossario {
+  private glossarioService = inject(GlossarioService);
+  public termos = this.glossarioService.getTermos();
+}

@@ -1,0 +1,36 @@
+.glossario-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.terms-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xxl);
+}
+
+.term-card {
+  background-color: var(--bg-card);
+  border-left: 4px solid var(--primary-color);
+  padding: var(--spacing-lg);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.term-card:hover {
+  background-color: var(--bg-card-hover);
+  transform: translateX(4px);
+}
+
+.term-title {
+  color: var(--primary-color);
+  margin-bottom: var(--spacing-xs);
+  font-size: 1.25rem;
+}
+
+.term-def {
+  color: var(--text-main);
+  margin-bottom: 0;
+  line-height: 1.6;
+}

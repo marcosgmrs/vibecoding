@@ -1,1 +1,17 @@
-<p>modulo-card works!</p>
+<a [routerLink]="['/modulo', modulo().id]" class="card modulo-card">
+  <div class="card-header">
+    <h3>{{ modulo().titulo }}</h3>
+    @if (modulo().projeto) {
+      <span class="badge">Projeto: {{ modulo().projeto }}</span>
+    }
+  </div>
+  
+  <p class="description">{{ modulo().descricao }}</p>
+  
+  <div class="card-footer">
+    <span class="aulas-count">
+      <span class="icon">📚</span> {{ modulo().aulas.length }} aulas
+    </span>
+    <span class="action-text">Acessar módulo ➔</span>
+  </div>
+</a>
