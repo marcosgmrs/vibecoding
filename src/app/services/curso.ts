@@ -4,6 +4,7 @@ export interface AulaInfo {
   id: string;
   titulo: string;
   concluida?: boolean;
+  conteudo?: string;
 }
 
 export interface ModuloInfo {
@@ -24,10 +25,61 @@ export class CursoService {
       titulo: 'Módulo 1 — Comece por Aqui',
       descricao: 'Conceitos iniciais e configuração para começar no mundo do Vibe Coding.',
       aulas: [
-        { id: '1-1', titulo: 'O que é Vibe Coding e por que está mudando o desenvolvimento' },
-        { id: '1-2', titulo: 'Ferramentas que você vai usar neste curso' },
-        { id: '1-3', titulo: 'Como usar IA para programar: prompts eficientes' },
-        { id: '1-4', titulo: 'Dicas de como usar IA no desenvolvimento (terminal e editores)' }
+        { 
+          id: '1-1', 
+          titulo: 'O que é Vibe Coding e por que está mudando o desenvolvimento',
+          conteudo: `
+            <h3>A Revolução Silenciosa</h3>
+            <p>Até poucos anos atrás, criar um aplicativo significava abrir um editor vazio e digitar cada linha, lidando com lógica pesada e detalhes minuciosos.</p>
+            <p>O <strong>Vibe Coding</strong> altera a forma como o software é feito: a ferramenta pesada (geração de sintaxe e lógica) é delegada a uma Inteligência Artificial poderosa, enquanto o você atua como <em>Arquiteto</em>, orquestrando as "Vibes" (os prompts sistêmicos e direções arquiteturais) para o app ganhar vida.</p>
+            <ul>
+              <li><strong>Menos digitação:</strong> Deixe a IA escrever o esqueleto.</li>
+              <li><strong>Mais pensamento:</strong> Foco em regras de negócio e usabilidade do usuário finais.</li>
+              <li><strong>Barreira reduzida:</strong> Permite que criadores e designers construam o que imaginam na tela.</li>
+            </ul>
+          `
+        },
+        { 
+          id: '1-2', 
+          titulo: 'Ferramentas que você vai usar neste curso',
+          conteudo: `
+            <h3>Seu Cinturão de Utilidades</h3>
+            <p>O ecossistema que utilizaremos já se tornou padrão na indústria moderna de desenvolvimento assistido por IA. Abaixo as principais categorias que exploraremos nas próximas aulas:</p>
+            <ol>
+              <li>Ferramentas de orquestração de texto: <strong>Google AI Studio</strong>.</li>
+              <li>Editores focados em IA: <strong>Cursor IDE</strong>.</li>
+              <li>Banco de dados em tempo real: <strong>Supabase</strong>.</li>
+              <li>Publicação: <strong>Vercel</strong>.</li>
+            </ol>
+            <p>Não se preocupe em criar contas agora. Aprenderemos as peculiaridades de cada ambiente passo a passo.</p>
+          `
+        },
+        { 
+          id: '1-3', 
+          titulo: 'Como usar IA para programar: prompts eficientes',
+          conteudo: `
+            <h3>Engenharia de Prompt Mínima</h3>
+            <p>Um prompt ruim para código é aquele que pede "Faça um app como o Instagram". O modelo vai se perder. Boas práticas incluem o conceito de <span class="highlight">Persona + Contexto + Tarefa + Formato</span>.</p>
+            <blockquote>
+              "Você é um engenheiro sênior Angular v18. Eu preciso de um componente Standalone isolado para um carrinho de compras. Retorne em um único bloco de código com .ts, .html e o css básico com as cores dark-theme já integradas."
+            </blockquote>
+            <br>
+            <p>Note como amarramos estritamente as amarras de contexto tecnológico (Angular v18, Standalone) e como queremos a resposta final.</p>
+          `
+        },
+        { 
+          id: '1-4', 
+          titulo: 'Dicas de como usar IA no desenvolvimento (terminal e editores)',
+          conteudo: `
+            <h3>Integrando IA na Veia</h3>
+            <p>Com o crescimento absurdo desse paradigma, já não usamos mais apenas chats em janelas abertas separadas no navegador. Hoje você utiliza:</p>
+            <ul>
+              <li><strong>Command K no Cursor:</strong> Que te possibilita alterar linhas específicas direto de um atalho baseado na IA dele.</li>
+              <li><strong>Composers e Agentes:</strong> Módulos (como o Claude Code via Terminal) que executam os arquivos sozinhos, criam arquivos para você, testam, lêem e analisam, e rodam comandos se você permitir.</li>
+            </ul>
+            <p>Isto transforma um teclado em uma varinha mágica.</p>
+          `
+        }
       ]
     },
     {
@@ -36,16 +88,20 @@ export class CursoService {
       descricao: 'Aprenda a criar páginas usando ferramentas de Inteligência Artificial sem digitar código manualmente.',
       projeto: 'Landing Page',
       aulas: [
-        { id: '2-1', titulo: 'O que é o Google AI Studio e como acessar' },
-        { id: '2-2', titulo: 'Planejando sua landing page com IA' },
-        { id: '2-3', titulo: 'Gerando HTML e CSS com prompts' },
-        { id: '2-4', titulo: 'Responsividade mobile com IA' },
-        { id: '2-5', titulo: 'Personalizando cores, fontes e layout' },
-        { id: '2-6', titulo: 'Integrando formulários de contato' },
-        { id: '2-7', titulo: 'Validação de dados no front-end' },
-        { id: '2-8', titulo: 'Boas práticas de acessibilidade' },
-        { id: '2-9', titulo: 'Testando em diferentes dispositivos' },
-        { id: '2-10', titulo: 'Revisando e finalizando a landing page' }
+        { 
+          id: '2-1', 
+          titulo: 'O que é o Google AI Studio e como acessar',
+          conteudo: `<h3>Google AI Studio</h3><p>O modelo Gemini possui uma das maiores janelas de contexto gratuitas. Vamos aprender a abrir seu workflow no AI Studio onde criaremos uma landing page em minutos.</p>`
+        },
+        { id: '2-2', titulo: 'Planejando sua landing page com IA', conteudo: `<p>A primeira regra arquitetural é sentar com a IA para estruturar um sitemap/wireframe com o conteúdo em texto antes de gerar as div's.</p>` },
+        { id: '2-3', titulo: 'Gerando HTML e CSS com prompts', conteudo: `<p>Conteúdo da aula pendente, mas aborda as heurísticas da IA.</p>` },
+        { id: '2-4', titulo: 'Responsividade mobile com IA', conteudo: `<p>Conteúdo da aula pendente, foco em Media queries auto-geradas.</p>` },
+        { id: '2-5', titulo: 'Personalizando cores, fontes e layout', conteudo: `<p>Conteúdo pendente de inserção pelo Arquiteto.</p>` },
+        { id: '2-6', titulo: 'Integrando formulários de contato', conteudo: `<p>Conteúdo pendente de inserção pelo Arquiteto.</p>` },
+        { id: '2-7', titulo: 'Validação de dados no front-end', conteudo: `<p>Conteúdo pendente de inserção pelo Arquiteto.</p>` },
+        { id: '2-8', titulo: 'Boas práticas de acessibilidade', conteudo: `<p>Conteúdo pendente de inserção pelo Arquiteto.</p>` },
+        { id: '2-9', titulo: 'Testando em diferentes dispositivos', conteudo: `<p>Conteúdo pendente de inserção pelo Arquiteto.</p>` },
+        { id: '2-10', titulo: 'Revisando e finalizando a landing page', conteudo: `<p>Conteúdo pendente de inserção pelo Arquiteto.</p>` }
       ]
     },
     {
@@ -53,16 +109,16 @@ export class CursoService {
       titulo: 'Módulo 3 — Colocando o Projeto Online',
       descricao: 'Aprenda sobre deploy, hospedagem e como colocar seus projetos na internet.',
       aulas: [
-        { id: '3-1', titulo: 'O que é hospedagem e como funciona' },
-        { id: '3-2', titulo: 'Hospedagem gratuita com provedores modernos' },
-        { id: '3-3', titulo: 'Deploy automático com GitHub' },
-        { id: '3-4', titulo: 'Configurando um domínio personalizado' },
-        { id: '3-5', titulo: 'Diferença entre domínio e hospedagem' },
-        { id: '3-6', titulo: 'HTTPS e segurança básica' },
-        { id: '3-7', titulo: 'Hospedagem paga: quando vale a pena' },
-        { id: '3-8', titulo: 'Variáveis de ambiente e secrets' },
-        { id: '3-9', titulo: 'Monitorando seu site após o deploy' },
-        { id: '3-10', titulo: 'Checklist de publicação profissional' }
+        { id: '3-1', titulo: 'O que é hospedagem e como funciona', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '3-2', titulo: 'Hospedagem gratuita com provedores modernos', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '3-3', titulo: 'Deploy automático com GitHub', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '3-4', titulo: 'Configurando um domínio personalizado', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '3-5', titulo: 'Diferença entre domínio e hospedagem', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '3-6', titulo: 'HTTPS e segurança básica', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '3-7', titulo: 'Hospedagem paga: quando vale a pena', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '3-8', titulo: 'Variáveis de ambiente e secrets', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '3-9', titulo: 'Monitorando seu site após o deploy', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '3-10', titulo: 'Checklist de publicação profissional', conteudo: `<p>Conteúdo pendente de inserção.</p>` }
       ]
     },
     {
@@ -71,18 +127,18 @@ export class CursoService {
       descricao: 'Dê vida às suas aplicações conectando um back-end real e armazenando dados dos usuários.',
       projeto: 'TubeAI',
       aulas: [
-        { id: '4-1', titulo: 'O que é um banco de dados e para que serve' },
-        { id: '4-2', titulo: 'Introdução ao Supabase' },
-        { id: '4-3', titulo: 'Criando tabelas e relacionamentos' },
-        { id: '4-4', titulo: 'O que é autenticação e por que importa' },
-        { id: '4-5', titulo: 'Login com email e senha no Supabase' },
-        { id: '4-6', titulo: 'OAuth — login com provedores externos' },
-        { id: '4-7', titulo: 'Row Level Security (RLS) — protegendo dados' },
-        { id: '4-8', titulo: 'O que é uma API e como consumir' },
-        { id: '4-9', titulo: 'E-mails transacionais' },
-        { id: '4-10', titulo: 'Conectando front-end ao Supabase' },
-        { id: '4-11', titulo: 'Tratamento de erros e estados de carregamento' },
-        { id: '4-12', titulo: 'Finalizando a aplicação' }
+        { id: '4-1', titulo: 'O que é um banco de dados e para que serve', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '4-2', titulo: 'Introdução ao Supabase', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '4-3', titulo: 'Criando tabelas e relacionamentos', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '4-4', titulo: 'O que é autenticação e por que importa', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '4-5', titulo: 'Login com email e senha no Supabase', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '4-6', titulo: 'OAuth — login com provedores externos', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '4-7', titulo: 'Row Level Security (RLS) — protegendo dados', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '4-8', titulo: 'O que é uma API e como consumir', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '4-9', titulo: 'E-mails transacionais', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '4-10', titulo: 'Conectando front-end ao Supabase', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '4-11', titulo: 'Tratamento de erros e estados de carregamento', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '4-12', titulo: 'Finalizando a aplicação', conteudo: `<p>Conteúdo pendente de inserção.</p>` }
       ]
     },
     {
@@ -91,19 +147,19 @@ export class CursoService {
       descricao: 'Construa uma aplicação completa para gerenciar vendas, do banco de dados aos pagamentos.',
       projeto: 'VibeCRM',
       aulas: [
-        { id: '5-1', titulo: 'O que é um CRM e para que serve' },
-        { id: '5-2', titulo: 'Planejando o banco de dados do CRM' },
-        { id: '5-3', titulo: 'CRUD completo — Create, Read, Update, Delete' },
-        { id: '5-4', titulo: 'Interface de listagem de clientes' },
-        { id: '5-5', titulo: 'Formulário de cadastro e edição' },
-        { id: '5-6', titulo: 'Filtros e busca' },
-        { id: '5-7', titulo: 'O que é automação e para que serve' },
-        { id: '5-8', titulo: 'Introdução ao Make (Integromat)' },
-        { id: '5-9', titulo: 'Criando automações com Make' },
-        { id: '5-10', titulo: 'O que é Stripe e como funciona pagamento online' },
-        { id: '5-11', titulo: 'Integrando Stripe ao projeto' },
-        { id: '5-12', titulo: 'Dashboard com métricas' },
-        { id: '5-13', titulo: 'Finalizando o CRM' }
+        { id: '5-1', titulo: 'O que é um CRM e para que serve', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '5-2', titulo: 'Planejando o banco de dados do CRM', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '5-3', titulo: 'CRUD completo — Create, Read, Update, Delete', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '5-4', titulo: 'Interface de listagem de clientes', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '5-5', titulo: 'Formulário de cadastro e edição', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '5-6', titulo: 'Filtros e busca', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '5-7', titulo: 'O que é automação e para que serve', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '5-8', titulo: 'Introdução ao Make (Integromat)', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '5-9', titulo: 'Criando automações com Make', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '5-10', titulo: 'O que é Stripe e como funciona pagamento online', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '5-11', titulo: 'Integrando Stripe ao projeto', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '5-12', titulo: 'Dashboard com métricas', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '5-13', titulo: 'Finalizando o CRM', conteudo: `<p>Conteúdo pendente de inserção.</p>` }
       ]
     },
     {
@@ -112,15 +168,15 @@ export class CursoService {
       descricao: 'Técnicas avançadas de infraestrutura e automações backend visuais.',
       projeto: 'TubeAI Completo',
       aulas: [
-        { id: '6-1', titulo: 'O que é um Back-end visual e quando usar' },
-        { id: '6-2', titulo: 'Configurando o ambiente local' },
-        { id: '6-3', titulo: 'Integração com repositório' },
-        { id: '6-4', titulo: 'O que são Edge Functions' },
-        { id: '6-5', titulo: 'Protegendo webhooks' },
-        { id: '6-6', titulo: 'Variáveis de ambiente seguras' },
-        { id: '6-7', titulo: 'Logs e monitoramento' },
-        { id: '6-8', titulo: 'Testando automações localmente' },
-        { id: '6-9', titulo: 'Deploy de infraestrutura backend' }
+        { id: '6-1', titulo: 'O que é um Back-end visual e quando usar', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '6-2', titulo: 'Configurando o ambiente local', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '6-3', titulo: 'Integração com repositório', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '6-4', titulo: 'O que são Edge Functions', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '6-5', titulo: 'Protegendo webhooks', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '6-6', titulo: 'Variáveis de ambiente seguras', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '6-7', titulo: 'Logs e monitoramento', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '6-8', titulo: 'Testando automações localmente', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '6-9', titulo: 'Deploy de infraestrutura backend', conteudo: `<p>Conteúdo pendente de inserção.</p>` }
       ]
     },
     {
@@ -129,15 +185,15 @@ export class CursoService {
       descricao: 'O processo passo-a-passo para montar seu produto digital com receita recorrente.',
       projeto: 'TubeAI SaaS',
       aulas: [
-        { id: '7-1', titulo: 'O que é SaaS e modelos de negócio' },
-        { id: '7-2', titulo: 'Plano freemium vs pago' },
-        { id: '7-3', titulo: 'Pagamento recorrente' },
-        { id: '7-4', titulo: 'Portal de assinaturas' },
-        { id: '7-5', titulo: 'Controle de acesso por plano' },
-        { id: '7-6', titulo: 'E-mails de cobrança e notificação' },
-        { id: '7-7', titulo: 'Painel administrativo' },
-        { id: '7-8', titulo: 'Métricas de negócio (MRR, Churn)' },
-        { id: '7-9', titulo: 'Lançamento e divulgação' }
+        { id: '7-1', titulo: 'O que é SaaS e modelos de negócio', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '7-2', titulo: 'Plano freemium vs pago', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '7-3', titulo: 'Pagamento recorrente', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '7-4', titulo: 'Portal de assinaturas', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '7-5', titulo: 'Controle de acesso por plano', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '7-6', titulo: 'E-mails de cobrança e notificação', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '7-7', titulo: 'Painel administrativo', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '7-8', titulo: 'Métricas de negócio (MRR, Churn)', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
+        { id: '7-9', titulo: 'Lançamento e divulgação', conteudo: `<p>Conteúdo pendente de inserção.</p>` }
       ]
     }
   ];
@@ -160,5 +216,27 @@ export class CursoService {
       }
     }
     return undefined;
+  }
+
+  getFlatAulas(): AulaInfo[] {
+    return this.modulos.flatMap(m => m.aulas);
+  }
+
+  getProximaAula(currentId: string): string | null {
+    const aulas = this.getFlatAulas();
+    const idx = aulas.findIndex(a => a.id === currentId);
+    if (idx >= 0 && idx < aulas.length - 1) {
+      return aulas[idx + 1].id;
+    }
+    return null;
+  }
+
+  getAulaAnterior(currentId: string): string | null {
+    const aulas = this.getFlatAulas();
+    const idx = aulas.findIndex(a => a.id === currentId);
+    if (idx > 0) {
+      return aulas[idx - 1].id;
+    }
+    return null;
   }
 }

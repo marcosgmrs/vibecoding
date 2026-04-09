@@ -9,6 +9,10 @@
       <div class="tool-icon">{{ tool.icon }}</div>
       <h3 class="tool-title">{{ tool.nome }}</h3>
       <p class="tool-desc">{{ tool.descricao }}</p>
+      
+      <div class="tool-actions mt-md">
+        <a [href]="tool.link" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Acessar</a>
+      </div>
     </div>
   }
 </div>
