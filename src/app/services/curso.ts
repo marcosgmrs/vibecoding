@@ -31,11 +31,15 @@ export class CursoService {
           conteudo: `
             <h3>A Revolução Silenciosa</h3>
             <p>Até poucos anos atrás, criar um aplicativo significava abrir um editor vazio e digitar cada linha, lidando com lógica pesada e detalhes minuciosos.</p>
-            <p>O <strong>Vibe Coding</strong> altera a forma como o software é feito: a ferramenta pesada (geração de sintaxe e lógica) é delegada a uma Inteligência Artificial poderosa, enquanto o você atua como <em>Arquiteto</em>, orquestrando as "Vibes" (os prompts sistêmicos e direções arquiteturais) para o app ganhar vida.</p>
+            <p>O <strong>Vibe Coding</strong> altera a forma como o software é feito: é uma maneira de construir software onde você descreve o que quer em linguagem simples (plain language) e a IA escreve o código. Você guia a direção e a IA cuida da sintaxe minuciosa.</p>
+            <p>O termo foi cunhado por <strong>Andrej Karpathy</strong> (ex-diretor de IA da Tesla e pesquisador da OpenAI) em fevereiro de 2025, e pegou instantaneamente porque descrevia exatamente o que os desenvolvedores já começavam a fazer empiricamente.</p>
+            
+            <h4 class="mt-lg">Os Três Sabores do Vibe Coding</h4>
+            <p>Nem todo Vibe Coding é igual. As ferramentas se dividem em três grandes categorias, cada uma ideal para um tipo diferente de construtor:</p>
             <ul>
-              <li><strong>Menos digitação:</strong> Deixe a IA escrever o esqueleto.</li>
-              <li><strong>Mais pensamento:</strong> Foco em regras de negócio e usabilidade do usuário finais.</li>
-              <li><strong>Barreira reduzida:</strong> Permite que criadores e designers construam o que imaginam na tela.</li>
+              <li><strong>AI Coding Agents (Agentes de Código):</strong> Ferramentas como Cursor, Claude Code e GitHub Copilot que vivem dentro do seu editor. Você escreve prompts, eles escrevem o código. Ideal para desenvolvedores ou "arquitetos de software" que querem a IA como um par de programação de alto nível.</li>
+              <li><strong>AI App Builders (Construtores de App):</strong> Plataformas como Bolt.new, Lovable e Replit, onde você descreve um app inteiro e recebe um protótipo funcional em minutos através do navegador. Excelente para fundadores não-técnicos e prototipagem rápida.</li>
+              <li><strong>AI Dev Workflows (Workflows de Desenvolvimento AI):</strong> <em>Playbooks</em> e roteiros estruturados para usar a IA em todo o ciclo de vida: desde a documentação de arquitetura passando por testes até o deploy seguro. É aqui que o Vibe Coding amadurece de um "hack" para um processo profissional e reprodutível.</li>
             </ul>
           `
         },
@@ -93,15 +97,87 @@ export class CursoService {
           titulo: 'O que é o Google AI Studio e como acessar',
           conteudo: `<h3>Google AI Studio</h3><p>O modelo Gemini possui uma das maiores janelas de contexto gratuitas. Vamos aprender a abrir seu workflow no AI Studio onde criaremos uma landing page em minutos.</p>`
         },
-        { id: '2-2', titulo: 'Planejando sua landing page com IA', conteudo: `<p>A primeira regra arquitetural é sentar com a IA para estruturar um sitemap/wireframe com o conteúdo em texto antes de gerar as div's.</p>` },
-        { id: '2-3', titulo: 'Gerando HTML e CSS com prompts', conteudo: `<p>Conteúdo da aula pendente, mas aborda as heurísticas da IA.</p>` },
-        { id: '2-4', titulo: 'Responsividade mobile com IA', conteudo: `<p>Conteúdo da aula pendente, foco em Media queries auto-geradas.</p>` },
-        { id: '2-5', titulo: 'Personalizando cores, fontes e layout', conteudo: `<p>Conteúdo pendente de inserção pelo Arquiteto.</p>` },
-        { id: '2-6', titulo: 'Integrando formulários de contato', conteudo: `<p>Conteúdo pendente de inserção pelo Arquiteto.</p>` },
-        { id: '2-7', titulo: 'Validação de dados no front-end', conteudo: `<p>Conteúdo pendente de inserção pelo Arquiteto.</p>` },
-        { id: '2-8', titulo: 'Boas práticas de acessibilidade', conteudo: `<p>Conteúdo pendente de inserção pelo Arquiteto.</p>` },
-        { id: '2-9', titulo: 'Testando em diferentes dispositivos', conteudo: `<p>Conteúdo pendente de inserção pelo Arquiteto.</p>` },
-        { id: '2-10', titulo: 'Revisando e finalizando a landing page', conteudo: `<p>Conteúdo pendente de inserção pelo Arquiteto.</p>` }
+        { 
+          id: '2-2', 
+          titulo: 'Planejando sua landing page com IA', 
+          conteudo: `
+            <h3>Arquitetura Antes do Código</h3>
+            <p>Um erro comum no Vibe Coding é pedir o código visual imediatamente. O fluxo ideal começa pela <strong>Estrutura de Informação</strong>.</p>
+            <p>Peça à IA para definir as seções: Hero, Benefícios, Prova Social (Depoimentos) e Call to Action (CTA). Uma vez que o texto e a ordem façam sentido, o código sairá muito mais limpo.</p>
+          ` 
+        },
+        { 
+          id: '2-3', 
+          titulo: 'Gerando HTML e CSS com prompts', 
+          conteudo: `
+            <h3>A Técnica do "Esqueleto Primeiro"</h3>
+            <p>Ao usar o Google AI Studio ou o Cursor, peça para a IA gerar o <strong>HTML Semântico</strong> primeiro. Tags como <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code> e <code>&lt;footer&gt;</code> são cruciais para SEO.</p>
+            <p>Em seguida, use um prompt de estilo: <span class="highlight">"Agora aplique um CSS moderno usando Flexbox, com um esquema de cores dark mode e detalhes em âmbar (#f59e0b)."</span></p>
+          ` 
+        },
+        { 
+          id: '2-4', 
+          titulo: 'Responsividade mobile com IA', 
+          conteudo: `
+            <h3>Pensando Mobile-First</h3>
+            <p>No Vibe Coding, você não precisa decorar Media Queries. Você precisa instruir a intenção.</p>
+            <blockquote>
+              "Ajuste o layout para que em telas menores que 768px a grade de benefícios passe de 3 colunas para uma lista vertical única."
+            </blockquote>
+            <p>A IA entende o contexto do seu código atual e aplica as mudanças necessárias no CSS.</p>
+          ` 
+        },
+        { 
+          id: '2-5', 
+          titulo: 'Personalizando cores, fontes e layout', 
+          conteudo: `
+            <h3>Tipografia e Identidade</h3>
+            <p>Para dar um ar profissional, integre o Google Fonts. Peça: <span class="highlight">"Adicione a fonte 'Inter' para o corpo e 'Fira Code' para elementos de destaque."</span></p>
+            <p>Use variáveis CSS para manter a consistência. Instrua a IA a criar um arquivo <code>variables.css</code> ou uma seção <code>:root</code> no seu código.</p>
+          ` 
+        },
+        { 
+          id: '2-6', 
+          titulo: 'Integrando formulários de contato', 
+          conteudo: `
+            <h3>Funcionalidade sem Back-end</h3>
+            <p>Uma landing page precisa converter. Como não queremos programar um servidor agora, usamos o <strong>Formspree</strong> ou <strong>Getform</strong>.</p>
+            <p>Prompt: "Crie um formulário de contato com campos de Nome, Email e Mensagem que envie os dados para o endpoint do Formspree."</p>
+          ` 
+        },
+        { 
+          id: '2-7', 
+          titulo: 'Validação de dados no front-end', 
+          conteudo: `
+            <h3>Prevenindo Erros do Usuário</h3>
+            <p>Peça à IA para adicionar validações visuais: <span class="highlight">"Garanta que o campo de email seja obrigatório e mostre uma borda vermelha se o formato estiver inválido."</span></p>
+            <p>Isso melhora a experiência do usuário sem que você precise escrever lógica de Regex complexa manualmente.</p>
+          ` 
+        },
+        { 
+          id: '2-8', 
+          titulo: 'Boas práticas de acessibilidade', 
+          conteudo: `
+            <h3>Web para Todos</h3>
+            <p>O Vibe Coding profissional exige acessibilidade. Peça para a IA revisar o código: "Verifique se todas as imagens têm atributos ALT descritivos e se o contraste das cores segue as normas WCAG."</p>
+          ` 
+        },
+        { 
+          id: '2-9', 
+          titulo: 'Testando em diferentes dispositivos', 
+          conteudo: `
+            <h3>Simulação via Browser</h3>
+            <p>Use o Inspetor de Elementos (F12) no Chrome ou Safari. Selecione o modo dispositivo e verifique se o "Vibe" da página se mantém consistente no iPhone, Android e Desktop.</p>
+          ` 
+        },
+        { 
+          id: '2-10', 
+          titulo: 'Revisando e finalizando a landing page', 
+          conteudo: `
+            <h3>O Toque Final</h3>
+            <p>Remova códigos comentados e estilos não utilizados. Peça à IA: "Analise o código final, otimize o carregamento e garanta que não haja redundâncias no CSS."</p>
+          ` 
+        }
       ]
     },
     {
@@ -109,16 +185,53 @@ export class CursoService {
       titulo: 'Módulo 3 — Colocando o Projeto Online',
       descricao: 'Aprenda sobre deploy, hospedagem e como colocar seus projetos na internet.',
       aulas: [
-        { id: '3-1', titulo: 'O que é hospedagem e como funciona', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
-        { id: '3-2', titulo: 'Hospedagem gratuita com provedores modernos', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
-        { id: '3-3', titulo: 'Deploy automático com GitHub', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
-        { id: '3-4', titulo: 'Configurando um domínio personalizado', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
-        { id: '3-5', titulo: 'Diferença entre domínio e hospedagem', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
-        { id: '3-6', titulo: 'HTTPS e segurança básica', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
-        { id: '3-7', titulo: 'Hospedagem paga: quando vale a pena', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
-        { id: '3-8', titulo: 'Variáveis de ambiente e secrets', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
-        { id: '3-9', titulo: 'Monitorando seu site após o deploy', conteudo: `<p>Conteúdo pendente de inserção.</p>` },
-        { id: '3-10', titulo: 'Checklist de publicação profissional', conteudo: `<p>Conteúdo pendente de inserção.</p>` }
+        { 
+          id: '3-1', 
+          titulo: 'O que é hospedagem e como funciona', 
+          conteudo: `
+            <h3>Sua Casa na Nuvem</h3>
+            <p>Hospedagem é o serviço de alugar espaço em um servidor conectado 24h à internet. No Vibe Coding, evitamos servidores antigos (via FTP) e focamos em <strong>Hospedagem Estática e Serverless</strong>.</p>
+          ` 
+        },
+        { 
+          id: '3-2', 
+          titulo: 'Hospedagem gratuita com Vercel', 
+          conteudo: `
+            <h3>Vercel: O Padrão de Ouro</h3>
+            <p>A Vercel permite hospedar sites Angular, React ou HTML puro de graça. O processo é simples: você conecta seu GitHub e, a cada "Save" (commit), o site se atualiza sozinho.</p>
+          ` 
+        },
+        { 
+          id: '3-3', 
+          titulo: 'Deploy automático com GitHub', 
+          conteudo: `
+            <h3>Pipeline de CI/CD para Iniciantes</h3>
+            <p>Não se assuste com o termo técnico. No nosso fluxo, o GitHub é o intermediário. Quando você envia seu código para o GitHub, a Vercel percebe a mudança e reconstrói o site. Isso garante que o que você vê no seu VS Code é o que o mundo vê no seu link.</p>
+          ` 
+        },
+        { 
+          id: '3-4', 
+          titulo: 'Configurando um domínio personalizado', 
+          conteudo: `
+            <h3>Sua Marca Profissional</h3>
+            <p>Em vez de <code>meu-projeto.vercel.app</code>, você vai querer <code>www.seusite.com.br</code>. Veremos como configurar os registros DNS (tipo A e CNAME) para apontar seu domínio para os servidores da Vercel.</p>
+          ` 
+        },
+        { 
+          id: '3-5', 
+          titulo: 'Diferença entre domínio e hospedagem', 
+          conteudo: `
+            <h3>A Analogia do Endereço</h3>
+            <p><strong>Domínio:</strong> É o endereço da casa (ex: Rua das Flores, 123).</p>
+            <p><strong>Hospedagem:</strong> É o terreno e a estrutura física da casa.</p>
+            <p>Você pode mudar de casa (hospedagem) mantendo o mesmo endereço (domínio).</p>
+          ` 
+        },
+        { id: '3-6', titulo: 'HTTPS e segurança básica', conteudo: `<p>Conteúdo pendente: Foco em Certificados SSL automáticos.</p>` },
+        { id: '3-7', titulo: 'Hospedagem paga: quando vale a pena', conteudo: `<p>Conteúdo pendente: Limites de tráfego e funções serverless.</p>` },
+        { id: '3-8', titulo: 'Variáveis de ambiente e secrets', conteudo: `<p>Conteúdo pendente: Como esconder chaves de API.</p>` },
+        { id: '3-9', titulo: 'Monitorando seu site após o deploy', conteudo: `<p>Conteúdo pendente: Vercel Analytics e Logs.</p>` },
+        { id: '3-10', titulo: 'Checklist de publicação profissional', conteudo: `<p>Conteúdo pendente: Favicon, Meta tags sociais e compressão de imagens.</p>` }
       ]
     },
     {

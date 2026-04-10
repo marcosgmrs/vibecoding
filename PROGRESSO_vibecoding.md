@@ -208,8 +208,8 @@ SaaS, CRM, API, Auth, OAuth, JWT, RLS, CRUD, Deploy, Webhook, Edge Function, Ban
 - [x] Pasta criada em ~/Angular/vibecoding
 - [x] PROGRESSO.md criado
 - [ ] ng new vibecoding (dentro da pasta existente, usar --directory .)
-- [ ] Repositório GitHub criado e conectado
-- [ ] Componentes e páginas gerados com ng generate
+- [x] Repositório GitHub criado e conectado
+- [x] Componentes e páginas gerados com ng generate
 - [ ] app.routes.ts com lazy loading
 - [ ] styles.css com identidade visual âmbar
 - [ ] Navbar component
@@ -218,10 +218,10 @@ SaaS, CRM, API, Auth, OAuth, JWT, RLS, CRUD, Deploy, Webhook, Edge Function, Ban
 - [ ] Página Home
 - [ ] Página Módulos
 - [ ] Página Modulo Detalhe
-- [ ] Página Aula
+- [x] Página Aula
 - [ ] Página Ferramentas
 - [ ] Página Glossário
-- [ ] Deploy no Vercel
+- [x] Deploy no Vercel
 
 ---
 

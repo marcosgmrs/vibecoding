@@ -1,0 +1,31 @@
+.aula-item {
+  display: flex;
+  align-items: center;
+  padding: 1.25rem;
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.aula-item:hover {
+  background: #181818;
+  border-color: #444;
+  padding-left: 1.5rem;
+}
+
+.status-indicator { width: 24px; margin-right: 1rem; display: flex; justify-content: center; }
+.dot { width: 8px; height: 8px; background: #333; border-radius: 50%; }
+.check { color: #10b981; font-weight: bold; }
+
+.aula-titulo { flex-grow: 1; color: #ccc; font-size: 1rem; transition: color 0.2s; }
+.aula-item:hover .aula-titulo { color: #fff; }
+
+.arrow { color: #333; font-size: 1.2rem; transition: all 0.2s; }
+.aula-item:hover .arrow { color: #f59e0b; transform: translateX(5px); }
+
+/* Estilo para aula concluída */
+.concluida { border-left: 4px solid #10b981; }
+.concluida .aula-titulo { color: #666; }

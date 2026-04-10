@@ -1,0 +1,45 @@
+.aula-view { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+.aula-header { margin-bottom: 3rem; }
+.back-btn { color: #f59e0b; text-decoration: none; font-size: 0.9rem; display: block; margin-bottom: 1rem; }
+h1 { font-size: 2.5rem; color: #fff; line-height: 1.2; }
+
+.aula-content { color: #ddd; line-height: 1.8; font-size: 1.1rem; }
+
+/* Estilização do conteúdo vindo do innerHTML */
+:host ::ng-deep h3 { color: #f59e0b; margin-top: 2.5rem; font-size: 1.5rem; }
+:host ::ng-deep p { margin-bottom: 1.5rem; }
+:host ::ng-deep blockquote {
+  border-left: 4px solid #f59e0b;
+  background: #1a1a1a;
+  padding: 1.5rem;
+  margin: 2rem 0;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+}
+:host ::ng-deep .highlight { color: #f59e0b; font-weight: bold; }
+:host ::ng-deep code {
+  background: #222;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.9em;
+}
+
+.aula-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5rem;
+  padding-top: 2rem;
+  border-top: 1px solid #222;
+}
+
+.nav-btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #fff;
+  background: #222;
+  transition: background 0.2s;
+}
+.nav-btn.primary { background: #f59e0b; color: #000; font-weight: bold; }
+.nav-btn:hover { opacity: 0.9; }
