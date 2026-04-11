@@ -207,13 +207,13 @@ SaaS, CRM, API, Auth, OAuth, JWT, RLS, CRUD, Deploy, Webhook, Edge Function, Ban
 
 - [x] Pasta criada em ~/Angular/vibecoding
 - [x] PROGRESSO.md criado
-- [ ] ng new vibecoding (dentro da pasta existente, usar --directory .)
+- [x] ng new vibecoding (dentro da pasta existente, usar --directory .)
 - [x] Repositório GitHub criado e conectado
 - [x] Componentes e páginas gerados com ng generate
-- [ ] app.routes.ts com lazy loading
-- [ ] styles.css com identidade visual âmbar
-- [ ] Navbar component
-- [ ] services/curso.ts com todos os dados
+- [x] app.routes.ts com lazy loading
+- [x] styles.css com identidade visual âmbar
+- [x] Navbar component
+- [x] services/curso.ts com todos os dados
 - [x] services/glossario.ts com todos os termos
 - [x] Página Home
 - [x] Página Módulos
@@ -242,16 +242,4 @@ SaaS, CRM, API, Auth, OAuth, JWT, RLS, CRUD, Deploy, Webhook, Edge Function, Ban
 
 ## 🗺️ Próximo passo imediato
 
-A pasta ~/Angular/vibecoding já existe mas está vazia.
-Criar o projeto Angular com:
-
-cd ~/Angular/vibecoding
-ng new vibecoding --directory . --skip-git
-
-Depois conectar ao GitHub:
-git init
-git remote add origin https://github.com/marcosgmrs/vibecoding.git
-git branch -M main
-git push -u origin main
-
-Em seguida gerar todos os componentes e serviços listados na estrutura acima.
+O projeto está completo em termos de estrutura e conteúdo inicial. O próximo passo é realizar uma revisão final de UX e Responsividade, garantindo que o "Vibe" do site seja premium em todos os dispositivos.

@@ -57,3 +57,18 @@ A alternância entre "Aula Anterior" e "Próxima Aula" é gerenciada por `comput
 proxima = computed(() => this.cursoService.getProximaAula(this.id()));
 ```
 Isso garante que, ao clicar em "Próxima", o ID da URL mude e toda a página (título, conteúdo e botões) se atualize instantaneamente sem recarregar o componente ou criar bugs de estado.
+
+## 9. Navegação Global e Breadcrumbs
+Implementamos um sistema de **Breadcrumbs** reativo no `AppComponent` que observa as mudanças de rota e reconstrói a trilha de navegação automaticamente.
+- **Dinâmico:** O componente traduz IDs técnicos (ex: `modulo-1`) em títulos amigáveis usando o `CursoService`.
+- **Global:** Ao invés de repetir a navegação em cada página, unificamos a declaração no `app.html`, garantindo consistência visual.
+
+## 10. Gestão de Assets e Dados (`/public`)
+Utilizamos o novo padrão do Angular para servir arquivos estáticos através da pasta `public/`.
+- **Glossário JSON:** Os termos do glossário são carregados via `HttpClient` direto de `public/assets/glossario.json`.
+- **Vantagem:** Permite atualizar o conteúdo do glossário sem necessidade de recompilar a aplicação, facilitando a manutenção de dados.
+
+## 11. Refatoração de Layout (Container Global)
+Para evitar o problema de "double padding", unificamos a classe `.container` no `app.html`.
+- **Estratégia:** As páginas individuais agora focam apenas em seu conteúdo interno, enquanto o `AppComponent` cuidada do enquadramento, breadcrumbs e navbar.
+- **Exceção:** A `AulaComponent` mantém um `max-width` restrito (900px) direto em sua folha de estilo para garantir a legibilidade do conteúdo textual longo.

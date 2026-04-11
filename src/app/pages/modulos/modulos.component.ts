@@ -31,7 +31,7 @@ import { ModuloCardComponent } from '../../components/modulo-card/modulo-card.co
     .page-header { margin-bottom: 3rem; text-align: center; }
     h1 { color: #fff; font-size: 2.5rem; margin-bottom: 1rem; }
     p { color: #999; font-size: 1.1rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; }
     
     .skeleton-card {
       height: 200px;
