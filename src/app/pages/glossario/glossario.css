@@ -13,8 +13,7 @@
 .term-card {
   background-color: var(--bg-card);
   border-left: 4px solid var(--primary-color);
-  padding: var(--spacing-lg);
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  padding: var(--spacing-xl); /* Correção do erro de digitação e aplicação do padding */
   transition: transform var(--transition-fast), background-color var(--transition-fast);
 }
 

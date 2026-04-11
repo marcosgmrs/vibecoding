@@ -20,6 +20,7 @@
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--text-main);
+  text-decoration: none;
 }
 
 .logo:hover {
@@ -40,6 +41,7 @@
   font-weight: 500;
   padding: var(--spacing-xs) 0;
   position: relative;
+  text-decoration: none;
 }
 
 .nav-links a:hover {

@@ -214,13 +214,14 @@ SaaS, CRM, API, Auth, OAuth, JWT, RLS, CRUD, Deploy, Webhook, Edge Function, Ban
 - [ ] styles.css com identidade visual âmbar
 - [ ] Navbar component
 - [ ] services/curso.ts com todos os dados
-- [ ] services/glossario.ts com todos os termos
-- [ ] Página Home
-- [ ] Página Módulos
-- [ ] Página Modulo Detalhe
+- [x] services/glossario.ts com todos os termos
+- [x] Página Home
+- [x] Página Módulos
+- [x] Página Modulo Detalhe
 - [x] Página Aula
-- [ ] Página Ferramentas
-- [ ] Página Glossário
+- [x] Documentação técnica (DOCS_angular_tecnicas.md)
+- [x] Página Ferramentas
+- [x] Página Glossário
 - [x] Deploy no Vercel
 
 ---

@@ -1,0 +1,23 @@
+.container { max-width: 1000px; margin: 4rem auto; padding: 0 1rem; }
+header { margin-bottom: 3rem; text-align: center; }
+h1 { color: #fff; font-size: 2.5rem; margin-bottom: 1.5rem; }
+
+.search-input {
+  width: 100%;
+  max-width: 500px;
+  padding: 1rem 1.5rem;
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+}
+.search-input:focus { border-color: #f59e0b; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+.term-card { background: #1a1a1a; padding: 1.5rem; border-radius: 12px; border: 1px solid #222; }
+.term-card h3 { color: #f59e0b; margin-top: 0; }
+.term-card p { color: #999; line-height: 1.5; margin-bottom: 0; }
+
+.empty { color: #555; text-align: center; grid-column: 1 / -1; margin-top: 2rem; }

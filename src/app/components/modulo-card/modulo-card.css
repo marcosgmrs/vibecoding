@@ -1,3 +1,9 @@
+/* O host-element é inline por padrão; bloco é obrigatório para o grid */
+:host {
+  display: block;
+  height: 100%;
+}
+
 .modulo-card {
   display: flex;
   flex-direction: column;

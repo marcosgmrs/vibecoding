@@ -3,13 +3,25 @@
   <p class="text-muted">Aprenda os domínios do tech-speak e nunca mais perca a linha de pensamento durante suas arquiteturas com IA.</p>
 </div>
 
+<div class="search-container mb-lg text-center">
+  <input 
+    type="text" 
+    [ngModel]="busca()" 
+    (ngModelChange)="busca.set($event)" 
+    placeholder="Pesquisar termo..."
+    class="search-input"
+  >
+</div>
+
 <div class="glossario-container">
   <div class="terms-list">
-    @for (item of termos; track item.termo) {
+    @for (item of termosFiltrados(); track item.termo) { 
       <div class="term-card">
         <h4 class="term-title">{{ item.termo }}</h4>
         <p class="term-def">{{ item.definicao }}</p>
       </div>
+    } @empty {
+      <p class="text-center text-muted">Nenhum termo encontrado.</p>
     }
   </div>
 </div>

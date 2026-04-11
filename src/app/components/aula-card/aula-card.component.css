@@ -1,31 +1,40 @@
-.aula-item {
+.card.aula-card {
   display: flex;
   align-items: center;
-  padding: 1.25rem;
-  background: #111;
-  border: 1px solid #222;
-  border-radius: 8px;
-  margin-bottom: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 12px;
+  margin-bottom: 1rem;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none; /* Para remover sublinhado do link */
 }
 
-.aula-item:hover {
-  background: #181818;
-  border-color: #444;
-  padding-left: 1.5rem;
+.card.aula-card:hover {
+  transform: translateY(-4px);
+  border-color: #f59e0b;
+  box-shadow: 0 10px 20px -5px rgba(245, 158, 11, 0.1);
 }
 
-.status-indicator { width: 24px; margin-right: 1rem; display: flex; justify-content: center; }
-.dot { width: 8px; height: 8px; background: #333; border-radius: 50%; }
-.check { color: #10b981; font-weight: bold; }
+.aula-icon { margin-right: 1rem; }
+.play-icon { color: #f59e0b; font-size: 1.2rem; }
 
-.aula-titulo { flex-grow: 1; color: #ccc; font-size: 1rem; transition: color 0.2s; }
-.aula-item:hover .aula-titulo { color: #fff; }
+.aula-info { flex-grow: 1; }
+.aula-number { font-size: 0.8rem; color: #999; display: block; margin-bottom: 0.2rem; }
+.aula-title { margin: 0; color: #fff; font-size: 1.1rem; }
 
-.arrow { color: #333; font-size: 1.2rem; transition: all 0.2s; }
-.aula-item:hover .arrow { color: #f59e0b; transform: translateX(5px); }
+.aula-action { margin-left: 1rem; }
+.btn-assistir {
+  background: #f59e0b;
+  color: #0a0a0a;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.btn-assistir:hover { opacity: 0.9; }
 
 /* Estilo para aula concluída */
-.concluida { border-left: 4px solid #10b981; }
-.concluida .aula-titulo { color: #666; }
