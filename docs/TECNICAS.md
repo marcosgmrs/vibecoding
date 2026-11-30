@@ -98,3 +98,7 @@ prompts no formato certo, links HTTPS, glossário sem repetição. E o middlewar
 Cabeçalhos em `vercel.json`: Content-Security-Policy sem script inline (por isso o tema vem de um
 arquivo `.js`, não de um `<script>` no HTML), `X-Frame-Options`, `Referrer-Policy`,
 `Permissions-Policy`.
+
+A CSP sem script inline tem um efeito colateral: a otimização de "CSS crítico" do Angular
+injeta um `<script>` inline para carregar o resto do CSS, e a CSP o bloqueia (o site ficaria
+quase sem estilo). Por isso `angular.json` tem `"inlineCritical": false`, igual ao portfólio.
