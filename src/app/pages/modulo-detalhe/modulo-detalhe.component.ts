@@ -1,4 +1,4 @@
-import { Component, inject, input, computed } from '@angular/core';
+import { Component, inject, input, computed, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CursoService, ModuloInfo } from '../../services/curso';
 import { AulaCardComponent } from '../../components/aula-card/aula-card.component';
@@ -10,7 +10,7 @@ import { AulaCardComponent } from '../../components/aula-card/aula-card.componen
   template: `
     <div class="container">
       <a routerLink="/modulos" class="back-link">← Todos os módulos</a>
-      
+
       @if (cursoService.modulosResource.isLoading()) {
         <div class="loading-state">
           <div class="skeleton-title"></div>
@@ -31,7 +31,8 @@ import { AulaCardComponent } from '../../components/aula-card/aula-card.componen
       }
     </div>
   `,
-  styleUrl: './modulo-detalhe.component.css'
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './modulo-detalhe.component.css',
 })
 export default class ModuloDetalheComponent {
   public cursoService = inject(CursoService);

@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ModuloInfo } from '../../services/curso';
 
@@ -6,6 +6,7 @@ import { ModuloInfo } from '../../services/curso';
   selector: 'app-modulo-card',
   imports: [RouterLink],
   templateUrl: './modulo-card.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './modulo-card.css',
 })
 export class ModuloCard {

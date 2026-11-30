@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
@@ -6,9 +6,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   imports: [RouterLink, RouterLinkActive],
   template: `
     <nav class="navbar">
-      <div class="logo" routerLink="/">
-        <span class="vibe">Vibe</span>Coding
-      </div>
+      <div class="logo" routerLink="/"><span class="vibe">Vibe</span>Coding</div>
       <div class="links">
         <a routerLink="/modulos" routerLinkActive="active">Módulos</a>
         <a routerLink="/ferramentas" routerLinkActive="active">Ferramentas</a>
@@ -16,6 +14,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
       </div>
     </nav>
   `,
-  styleUrl: './navbar.component.css'
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './navbar.component.css',
 })
 export class NavbarComponent {}

@@ -1,4 +1,4 @@
-import { Component, inject, computed } from '@angular/core';
+import { Component, inject, computed, ChangeDetectionStrategy } from '@angular/core';
 import { Router, NavigationEnd, RouterLink } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -21,7 +21,8 @@ import { CursoService } from '../../services/curso';
       </nav>
     }
   `,
-  styleUrl: './breadcrumbs.component.css'
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './breadcrumbs.component.css',
 })
 export class BreadcrumbsComponent {
   private router = inject(Router);
@@ -30,17 +31,17 @@ export class BreadcrumbsComponent {
   private routeEvent = toSignal(
     this.router.events.pipe(
       filter((event): event is NavigationEnd => event instanceof NavigationEnd),
-      map(event => event.urlAfterRedirects || this.router.url),
-      startWith(this.router.url)
+      map((event) => event.urlAfterRedirects || this.router.url),
+      startWith(this.router.url),
     ),
-    { initialValue: this.router.url }
+    { initialValue: this.router.url },
   );
 
   crumbs = computed(() => {
     const url = this.routeEvent();
     if (!url || url === '/') return [];
 
-    const segments = url.split('/').filter(s => s !== '');
+    const segments = url.split('/').filter((s) => s !== '');
     const breadcrumbs: { label: string; url: string }[] = [];
     let currentUrl = '';
 

@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AulaInfo } from '../../services/curso';
 
@@ -7,7 +7,8 @@ import { AulaInfo } from '../../services/curso';
   standalone: true,
   imports: [RouterLink],
   templateUrl: './aula-card.html',
-  styleUrl: './aula-card.component.css'
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './aula-card.component.css',
 })
 export class AulaCardComponent {
   aula = input.required<AulaInfo>();

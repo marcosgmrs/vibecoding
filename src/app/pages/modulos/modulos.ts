@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CursoService } from '../../services/curso';
 import { ModuloCard } from '../../components/modulo-card/modulo-card';
 
@@ -6,6 +6,7 @@ import { ModuloCard } from '../../components/modulo-card/modulo-card';
   selector: 'app-modulos',
   imports: [ModuloCard],
   templateUrl: './modulos.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './modulos.css',
 })
 export class Modulos {

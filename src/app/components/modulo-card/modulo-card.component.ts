@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ModuloInfo } from '../../services/curso';
 
@@ -16,12 +16,11 @@ import { ModuloInfo } from '../../services/curso';
       </div>
       <h3>{{ modulo().titulo }}</h3>
       <p>{{ modulo().descricao }}</p>
-      <div class="card-footer">
-        {{ modulo().aulas.length }} aulas
-      </div>
+      <div class="card-footer">{{ modulo().aulas.length }} aulas</div>
     </div>
   `,
-  styleUrl: './modulo-card.component.css'
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './modulo-card.component.css',
 })
 export class ModuloCardComponent {
   modulo = input.required<ModuloInfo>();

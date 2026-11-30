@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-congratulations-modal',
@@ -11,14 +11,14 @@ import { Component, input, output } from '@angular/core';
         <p>Você concluiu 100% do módulo:</p>
         <div class="modulo-badge">{{ moduloTitulo() }}</div>
         <p class="message">
-          Você está um passo mais próximo de dominar o Vibe Coding. 
-          Continue assim!
+          Você está um passo mais próximo de dominar o Vibe Coding. Continue assim!
         </p>
         <button class="btn-close" (click)="close.emit()">Continuar Jornada</button>
       </div>
     </div>
   `,
-  styleUrl: './congratulations.component.css'
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './congratulations.component.css',
 })
 export class CongratulationsComponent {
   moduloTitulo = input.required<string>();
