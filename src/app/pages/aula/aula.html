@@ -1,43 +1,84 @@
-@if (aula(); as a) {
-  <div class="aula-header mb-md text-center">
-    <h2>{{ a.titulo }}</h2>
-  </div>
+@if (item(); as item) {
+  <article class="aula">
+    <header class="topo">
+      <app-trilha [passos]="passos()" />
+      <p class="sobretitulo">
+        // módulo {{ doisDigitos(item.modulo.id) }} · aula {{ item.numero }} de
+        {{ item.modulo.aulas.length }}
+      </p>
+      <h1>{{ item.aula.titulo }}</h1>
 
-  <div class="aula-content">
-    <div class="card p-lg content-reader">
-      @if (safeContent()) {
-        <div [innerHTML]="safeContent()"></div>
-      } @else {
-        <div class="empty-content text-center text-muted">
-          <p>O conteúdo completo desta aula está pendente e será publicado em breve.</p>
-        </div>
-      }
-    </div>
-  </div>
+      <div class="ferramentas nao-imprimir">
+        <button
+          type="button"
+          class="btn btn-pequeno concluir"
+          [class.feita]="concluida()"
+          [attr.aria-pressed]="concluida()"
+          (click)="alternarConclusao()"
+        >
+          <span class="caixa" aria-hidden="true">{{ concluida() ? '✓' : '' }}</span>
+          {{ concluida() ? 'Aula concluída' : 'Marcar como concluída' }}
+        </button>
+        <button type="button" class="btn btn-pequeno" (click)="imprimir()">
+          Imprimir ou salvar PDF
+        </button>
+      </div>
+    </header>
 
-  <div class="aula-navigation mt-xl">
-    <div class="nav-prev">
-      @if (prevAula()) {
-        <button class="btn btn-outline" (click)="navegar(prevAula())">
-          ← Aula Anterior
-        </button>
-      }
-    </div>
-    
-    <div class="nav-next">
-      @if (nextAula()) {
-        <button class="btn btn-primary" (click)="navegar(nextAula())">
-          Próxima Aula →
-        </button>
+    @if (pendente()) {
+      <div class="pendente">
+        <p class="sobretitulo">// em construção</p>
+        <p>
+          O texto desta aula ainda está sendo escrito. Enquanto isso, use o prompt abaixo (ou o
+          título da aula) numa IA e compare a resposta com o que você já aprendeu.
+        </p>
+      </div>
+    } @else {
+      <div class="prosa" [innerHTML]="item.aula.conteudo"></div>
+    }
+
+    @if (item.aula.aiTip) {
+      <app-prompt class="dica" [texto]="item.aula.aiTip" />
+    }
+
+    <p class="so-impressao">{{ site.nome }} · {{ site.dominio }}/aula/{{ item.aula.id }}</p>
+
+    <nav class="vizinhas nao-imprimir" aria-label="Outras aulas">
+      @if (item.anterior; as anterior) {
+        <a class="vizinha" [routerLink]="['/aula', anterior.id]" rel="prev">
+          <span class="direcao">← anterior</span>
+          <span class="titulo">{{ anterior.titulo }}</span>
+        </a>
       } @else {
-        <a routerLink="/modulos" class="btn btn-primary">Voltar aos Módulos</a>
+        <span></span>
       }
-    </div>
-  </div>
+      @if (item.proxima; as proxima) {
+        <a class="vizinha seguinte" [routerLink]="['/aula', proxima.id]" rel="next">
+          <span class="direcao">próxima →</span>
+          <span class="titulo">{{ proxima.titulo }}</span>
+        </a>
+      } @else {
+        <a class="vizinha seguinte" routerLink="/modulos">
+          <span class="direcao">fim da trilha</span>
+          <span class="titulo">Voltar aos módulos</span>
+        </a>
+      }
+    </nav>
+  </article>
+
+  @if (mostrarParabens()) {
+    <app-concluido
+      [numero]="doisDigitos(item.modulo.id)"
+      [titulo]="item.modulo.titulo"
+      [proximoModulo]="proximoModulo()"
+      (fechar)="mostrarParabens.set(false)"
+    />
+  }
 } @else {
-  <div class="error-state text-center">
-    <h2>Aula não encontrada</h2>
-    <p>O conteúdo que você está procurando não existe ou foi movido.</p>
-    <a routerLink="/modulos" class="btn mt-md">Ver todos os módulos</a>
+  <div class="nao-achou">
+    <app-trilha [passos]="passos()" />
+    <h1>Aula não encontrada</h1>
+    <p class="suave">O endereço pode ter mudado. A lista completa está na página de módulos.</p>
+    <a routerLink="/modulos" class="btn btn-primario">Ver os módulos</a>
   </div>
 }

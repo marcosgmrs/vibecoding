@@ -1,0 +1,158 @@
+<section class="hero">
+  <div class="hero-texto">
+    <span class="sobretitulo">// material livre, em português</span>
+    <h1>
+      Você descreve.<br />
+      A IA escreve.<br />
+      <span class="destaque">Você revisa.</span>
+    </h1>
+    <p class="lead">
+      Vibe coding é criar software conversando com uma IA. Aqui você aprende a fazer isso com
+      método: planejar antes de pedir, entender o que voltou e só então publicar. Da primeira
+      landing page a um SaaS com assinatura.
+    </p>
+    <div class="cta">
+      @if (progresso.proximaAula(); as proxima) {
+        @if (progresso.comecou()) {
+          <a class="btn btn-primario" [routerLink]="['/aula', proxima.aula.id]"
+            >Continuar de onde parei</a
+          >
+        } @else {
+          <a class="btn btn-primario" [routerLink]="['/aula', primeiraAula.id]"
+            >Começar pela primeira aula</a
+          >
+        }
+      } @else {
+        <a class="btn btn-primario" routerLink="/modulos">Rever os módulos</a>
+      }
+      <a class="btn" routerLink="/modulos">Ver a trilha completa</a>
+    </div>
+    @if (progresso.comecou()) {
+      <p class="progresso suave">
+        <span class="barra" aria-hidden="true"
+          ><span [style.width.%]="progresso.percentual()"></span
+        ></span>
+        {{ progresso.totalConcluidas() }}/{{ curso.totalAulas }} aulas concluídas
+      </p>
+    }
+  </div>
+
+  <!-- Uma sessão de agente, como ela realmente é: pedido, plano, mudança, revisão -->
+  <figure class="terminal" aria-label="Exemplo de conversa com um agente de código">
+    <div class="terminal-barra" aria-hidden="true">
+      <span></span><span></span><span></span>
+      <code>~/projetos/landing</code>
+    </div>
+    <div class="terminal-corpo">
+      <p class="linha eu">
+        <span class="p">&gt;</span> crie a seção de preços da landing page, com 3 planos e o do meio
+        em destaque. mobile primeiro.
+      </p>
+      <p class="linha ia">
+        Vou ler o <code>index.html</code> e o <code>styles.css</code> antes de mexer.
+      </p>
+      <p class="linha acao">
+        <span class="ok">●</span> Editou <code>index.html</code> <span class="mais">+48</span>
+      </p>
+      <p class="linha acao">
+        <span class="ok">●</span> Editou <code>styles.css</code> <span class="mais">+61</span>
+        <span class="menos">−4</span>
+      </p>
+      <p class="linha ia">Pronto. Usei grid com 1 coluna no celular e 3 a partir de 768px.</p>
+      <p class="linha eu">
+        <span class="p">&gt;</span> antes de aceitar: o contraste do botão passa no AA?
+      </p>
+      <p class="linha ia">
+        Não passava (3,1:1). Escureci o fundo do botão: agora 7,2:1.<span
+          class="cursor"
+          aria-hidden="true"
+        ></span>
+      </p>
+    </div>
+  </figure>
+</section>
+
+<section class="numeros" aria-label="O que tem aqui">
+  <a routerLink="/modulos"
+    ><strong>{{ curso.modulos.length }}</strong> módulos</a
+  >
+  <a routerLink="/modulos"
+    ><strong>{{ curso.totalAulas }}</strong> aulas</a
+  >
+  <a routerLink="/ferramentas"
+    ><strong>{{ totalFerramentas }}</strong> ferramentas</a
+  >
+  <a routerLink="/glossario"><strong>A–Z</strong> glossário</a>
+</section>
+
+<section class="bloco" aria-labelledby="metodo">
+  <div class="bloco-cabeca">
+    <span class="sobretitulo">// o método</span>
+    <h2 id="metodo">Três passos que se repetem em toda aula</h2>
+  </div>
+  <ol class="passos">
+    <li>
+      <span class="n">01</span>
+      <h3>Descrever</h3>
+      <p>
+        Contexto, objetivo e restrições, em português claro. Um bom pedido economiza dez correções.
+      </p>
+    </li>
+    <li>
+      <span class="n">02</span>
+      <h3>Gerar</h3>
+      <p>
+        A IA escreve o código pesado. Você acompanha o plano e as mudanças, arquivo por arquivo.
+      </p>
+    </li>
+    <li>
+      <span class="n">03</span>
+      <h3>Revisar</h3>
+      <p>Rodar, testar, perguntar “por quê?”. Código que você não entende não vai para produção.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="bloco" aria-labelledby="trilha">
+  <div class="bloco-cabeca">
+    <span class="sobretitulo">// a trilha</span>
+    <h2 id="trilha">Do primeiro prompt ao produto no ar</h2>
+  </div>
+  <ol class="trilha">
+    @for (m of curso.modulos; track m.id) {
+      <li>
+        <a [routerLink]="['/modulos', m.id]">
+          <span class="n" aria-hidden="true">{{ doisDigitos(m.id) }}</span>
+          <span class="t"
+            ><span class="visualmente-oculto">Módulo {{ m.id }}: </span>{{ m.titulo }}</span
+          >
+          @if (m.projeto) {
+            <span class="etiqueta etiqueta-neutra">{{ m.projeto }}</span>
+          }
+        </a>
+      </li>
+    }
+  </ol>
+</section>
+
+<section class="bloco bastidores" aria-labelledby="bastidores">
+  <div class="bloco-cabeca">
+    <span class="sobretitulo">// bastidores</span>
+    <h2 id="bastidores">Este site também é feito com vibe coding</h2>
+    <p class="suave">
+      Nada aqui é teoria de vitrine: o código está aberto e cada recurso veio de um projeto real que
+      eu mantenho, da intranet de uma secretaria de estado a um observatório de dados públicos.
+    </p>
+    <a [href]="site.repositorio" target="_blank" rel="noopener noreferrer"
+      >Ver o código no GitHub ↗</a
+    >
+  </div>
+  <dl class="pilha">
+    @for (b of bastidores; track b.nome) {
+      <div>
+        <dt>{{ b.nome }}</dt>
+        <dd>{{ b.papel }}</dd>
+      </div>
+    }
+  </dl>
+</section>

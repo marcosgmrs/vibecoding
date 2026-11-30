@@ -1,27 +1,58 @@
-<div class="page-header mb-xl text-center">
-  <h2>Glossário Técnico</h2>
-  <p class="text-muted">Aprenda os domínios do tech-speak e nunca mais perca a linha de pensamento durante suas arquiteturas com IA.</p>
+<header class="pagina-topo">
+  <span class="sobretitulo">// dicionário de bolso</span>
+  <h1>Glossário</h1>
+  <p>
+    Os termos que aparecem quando você conversa com uma IA sobre código, explicados sem rodeio. A
+    busca ignora acentos e fica no endereço da página: dá para mandar o link de um termo para
+    alguém.
+  </p>
+</header>
+
+<div class="busca" role="search">
+  <label for="busca-glossario" class="visualmente-oculto">Buscar no glossário</label>
+  <span class="prompt" aria-hidden="true">&gt;</span>
+  <input
+    id="busca-glossario"
+    type="search"
+    placeholder="buscar termo ou definição…"
+    autocomplete="off"
+    [value]="busca()"
+    (input)="digitar($any($event.target).value)"
+  />
+  <span class="contagem" aria-live="polite">
+    {{ filtrados().length }} {{ filtrados().length === 1 ? 'termo' : 'termos' }}
+  </span>
 </div>
 
-<div class="search-container mb-lg text-center">
-  <input 
-    type="text" 
-    [ngModel]="busca()" 
-    (ngModelChange)="busca.set($event)" 
-    placeholder="Pesquisar termo..."
-    class="search-input"
-  >
-</div>
+@if (glossario.carregando()) {
+  <p class="suave">Carregando termos…</p>
+} @else if (glossario.erro()) {
+  <p class="suave">Não foi possível carregar o glossário agora. Tente recarregar a página.</p>
+} @else {
+  @if (!busca()) {
+    <nav class="letras" aria-label="Ir para a letra">
+      @for (g of porLetra(); track g.letra) {
+        <a routerLink="/glossario" [fragment]="'letra-' + g.letra">{{ g.letra }}</a>
+      }
+    </nav>
+  }
 
-<div class="glossario-container">
-  <div class="terms-list">
-    @for (item of termosFiltrados(); track item.termo) { 
-      <div class="term-card">
-        <h4 class="term-title">{{ item.termo }}</h4>
-        <p class="term-def">{{ item.definicao }}</p>
-      </div>
-    } @empty {
-      <p class="text-center text-muted">Nenhum termo encontrado.</p>
-    }
-  </div>
-</div>
+  @for (g of porLetra(); track g.letra) {
+    <section class="letra" [attr.aria-labelledby]="'letra-' + g.letra">
+      <h2 [id]="'letra-' + g.letra">{{ g.letra }}</h2>
+      <dl>
+        @for (t of g.termos; track t.termo) {
+          <div class="termo" [id]="ancora(t.termo)">
+            <dt>{{ t.termo }}</dt>
+            <dd>{{ t.definicao }}</dd>
+          </div>
+        }
+      </dl>
+    </section>
+  } @empty {
+    <p class="vazio">
+      Nenhum termo com “{{ busca() }}”. Que tal perguntar para a IA:
+      <code>explique "{{ busca() }}" para quem está começando</code>
+    </p>
+  }
+}

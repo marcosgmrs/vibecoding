@@ -1,111 +1,154 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
-
-interface Ferramenta {
-  nome: string;
-  descricao: string;
-  icon: string;
-  link: string;
-}
+import { Component } from '@angular/core';
+import { CATEGORIAS, FERRAMENTAS } from '../../dados/ferramentas.data';
 
 @Component({
   selector: 'app-ferramentas',
-  imports: [],
-  templateUrl: './ferramentas.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrl: './ferramentas.css',
+  template: `
+    <header class="pagina-topo">
+      <span class="sobretitulo">// caixa de ferramentas</span>
+      <h1>Ferramentas</h1>
+      <p>
+        Vibe coding não é decorar sintaxe: é saber qual ferramenta resolve cada parte do problema.
+        As marcadas com
+        <span class="etiqueta">neste site</span> são as que constroem e mantêm o próprio Vibe
+        Coding.
+      </p>
+    </header>
+
+    @for (cat of grupos; track cat.id) {
+      <section class="categoria" [attr.aria-labelledby]="'cat-' + cat.id">
+        <div class="cabeca">
+          <h2 [id]="'cat-' + cat.id">{{ cat.titulo }}</h2>
+          <p class="suave">{{ cat.descricao }}</p>
+        </div>
+        <ul class="grade">
+          @for (f of cat.itens; track f.nome) {
+            <li>
+              <a class="ferramenta" [href]="f.link" target="_blank" rel="noopener noreferrer">
+                <span class="nome">
+                  {{ f.nome }}
+                  <span class="visualmente-oculto">(abre em nova aba)</span>
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17 17 7M8 7h9v9" />
+                  </svg>
+                </span>
+                <span class="descricao">{{ f.descricao }}</span>
+                <span class="rodape">
+                  <span class="dominio">{{ dominio(f.link) }}</span>
+                  @if (f.nesteSite) {
+                    <span class="etiqueta">neste site</span>
+                  }
+                </span>
+              </a>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  `,
+  styles: `
+    .categoria {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 32px;
+      padding: 40px 0;
+      border-top: 1px solid var(--cor-borda);
+    }
+    .cabeca {
+      display: grid;
+      gap: 8px;
+      align-content: start;
+    }
+    h2 {
+      font-size: 20px;
+    }
+    .cabeca p {
+      font-size: 14px;
+    }
+    .grade {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+      list-style: none;
+    }
+    .ferramenta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      height: 100%;
+      padding: 18px 20px;
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--raio-grande);
+      background: var(--cor-fundo-card);
+      color: var(--cor-texto);
+      text-decoration: none;
+      transition:
+        border-color 0.15s,
+        transform 0.15s;
+    }
+    .ferramenta:hover {
+      border-color: var(--cor-destaque-borda);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+    .nome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .nome svg {
+      flex-shrink: 0;
+      color: var(--cor-texto-secundario);
+    }
+    .ferramenta:hover .nome svg {
+      color: var(--cor-destaque);
+    }
+    .descricao {
+      flex: 1;
+      font-size: 14.5px;
+      color: var(--cor-texto-secundario);
+    }
+    .rodape {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .dominio {
+      font-family: var(--fonte-mono);
+      font-size: 12px;
+      color: var(--cor-texto-secundario);
+    }
+    @media (max-width: 800px) {
+      .categoria {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 32px 0;
+      }
+    }
+  `,
 })
 export class Ferramentas {
-  ferramentas: Ferramenta[] = [
-    {
-      nome: 'Google AI Studio',
-      descricao: 'Geração de código incrível com as inteligências do Google (Gemini).',
-      icon: '🧠',
-      link: 'https://aistudio.google.com/',
-    },
-    {
-      nome: 'Cursor',
-      descricao: 'Editor de código projetado do zero com integração nativa de IAs avançadas.',
-      icon: '💻',
-      link: 'https://cursor.sh/',
-    },
-    {
-      nome: 'Bolt.new',
-      descricao: 'Desenvolva, rode e faça deploy de aplicações full-stack direto no navegador.',
-      icon: '⚡',
-      link: 'https://bolt.new/',
-    },
-    {
-      nome: 'Lovable',
-      descricao: 'Crie apps complexos e refinados em minutos com o poder da engenharia assistida.',
-      icon: '❤️',
-      link: 'https://lovable.dev/',
-    },
-    {
-      nome: 'Replit',
-      descricao: 'IDE colaborativa com agentes de IA que constroem e hospedam apps para você.',
-      icon: '🌀',
-      link: 'https://replit.com/',
-    },
-    {
-      nome: 'GitHub Copilot',
-      descricao: 'O assistente de código pioneiro que vive dentro do seu editor de preferência.',
-      icon: '🤖',
-      link: 'https://github.com/features/copilot',
-    },
-    {
-      nome: 'Claude Code',
-      descricao: 'IA de alto nível operando diretamente no seu terminal para codificação ágil.',
-      icon: '⌨️',
-      link: 'https://anthropic.com/claude',
-    },
-    {
-      nome: 'Antigravity',
-      descricao: 'Plataforma de criação de backend com painel flexível, ideal para Vibe Coders.',
-      icon: '🛸',
-      link: 'https://antigravity.dev/',
-    },
-    {
-      nome: 'Supabase',
-      descricao: 'Backend instancíavel que fornece banco em PostgreSQL em minutos aliada com Auth.',
-      icon: '🗄️',
-      link: 'https://supabase.com/',
-    },
-    {
-      nome: 'Vercel',
-      descricao: 'Rede de deploy onde suas interfaces ganham vida e hospedagem grátis na borda.',
-      icon: '🚀',
-      link: 'https://vercel.com/',
-    },
-    {
-      nome: 'Make',
-      descricao: 'Seu maestro de automações juntando diferentes serviços e APIs em um só lugar.',
-      icon: '🔗',
-      link: 'https://make.com/',
-    },
-    {
-      nome: 'Stripe',
-      descricao: 'A forma mais eficiente de processar pagamentos online e assinaturas no mundo.',
-      icon: '💳',
-      link: 'https://stripe.com/',
-    },
-    {
-      nome: 'Resend',
-      descricao: 'Infraestrutura de e-mail focada em desenvolvedores para envios transacionais.',
-      icon: '📧',
-      link: 'https://resend.com/',
-    },
-    {
-      nome: 'Formspree',
-      descricao: 'A maneira mais fácil de lidar com formulários em sites estáticos e SPAs.',
-      icon: '📝',
-      link: 'https://formspree.io/',
-    },
-    {
-      nome: 'GitHub',
-      descricao:
-        'Central de armazenamento, versão de códigos e portfólio oficial de todo desenvolvedor.',
-      icon: '🐙',
-      link: 'https://github.com/',
-    },
-  ];
+  protected readonly grupos = CATEGORIAS.map((cat) => ({
+    ...cat,
+    itens: FERRAMENTAS.filter((f) => f.categoria === cat.id),
+  }));
+
+  protected dominio(link: string): string {
+    const url = new URL(link);
+    return (url.hostname + url.pathname).replace(/^www\./, '').replace(/\/$/, '');
+  }
 }

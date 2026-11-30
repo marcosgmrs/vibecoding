@@ -1,31 +1,48 @@
-import { Component, inject, signal, computed, ChangeDetectionStrategy } from '@angular/core';
-import { GlossarioService, TermoGlossario } from '../../services/glossario.service';
-import { FormsModule } from '@angular/forms';
+import { Component, computed, inject, input, linkedSignal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { ancora, GlossarioService, normalizar, TermoGlossario } from '../../core/glossario.service';
+
+interface Letra {
+  letra: string;
+  termos: TermoGlossario[];
+}
 
 @Component({
   selector: 'app-glossario',
-  standalone: true,
-  imports: [FormsModule],
+  imports: [RouterLink],
   templateUrl: './glossario.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './glossario.css',
 })
 export class Glossario {
-  private glossarioService = inject(GlossarioService);
+  private readonly router = inject(Router);
+  protected readonly glossario = inject(GlossarioService);
+  protected readonly ancora = ancora;
 
-  // Signal para o campo de busca
-  public busca = signal('');
+  /** ?q= da URL (withComponentInputBinding): a busca vira um link compartilhável, como no OPI-RJ */
+  readonly q = input<string>();
 
-  // Mecânica de filtro reativo
-  public termosFiltrados = computed(() => {
-    const termoBusca = this.busca().toLowerCase();
-    const listaOriginal = this.glossarioService.dados();
+  /** Começa com o valor da URL e segue o que a pessoa digita */
+  protected readonly busca = linkedSignal(() => this.q() ?? '');
 
-    // Tipagem explícita (t: TermoGlossario) resolve o erro TS7006
-    return listaOriginal.filter(
-      (t: TermoGlossario) =>
-        t.termo.toLowerCase().includes(termoBusca) ||
-        t.definicao.toLowerCase().includes(termoBusca),
-    );
+  protected readonly filtrados = computed(() => {
+    const termo = normalizar(this.busca());
+    const todos = this.glossario.termos();
+    if (!termo) return todos;
+    return todos.filter((t) => normalizar(`${t.termo} ${t.definicao}`).includes(termo));
   });
+
+  protected readonly porLetra = computed<Letra[]>(() => {
+    const grupos = new Map<string, TermoGlossario[]>();
+    for (const t of this.filtrados()) {
+      const letra = normalizar(t.termo).charAt(0).toUpperCase();
+      grupos.set(letra, [...(grupos.get(letra) ?? []), t]);
+    }
+    return [...grupos].map(([letra, termos]) => ({ letra, termos }));
+  });
+
+  protected digitar(valor: string) {
+    this.busca.set(valor);
+    // replaceUrl: digitar não enche o histórico do "voltar"
+    this.router.navigate([], { queryParams: { q: valor || null }, replaceUrl: true });
+  }
 }

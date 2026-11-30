@@ -1,0 +1,59 @@
+<dialog
+  #dialogo
+  class="paleta"
+  aria-label="Buscar no site"
+  (close)="paleta.aberta.set(false)"
+  (click)="cliqueNoFundo($event)"
+>
+  <div class="caixa">
+    <div class="topo">
+      <span class="prompt" aria-hidden="true">&gt;</span>
+      <input
+        #campo
+        type="text"
+        role="combobox"
+        aria-expanded="true"
+        aria-controls="paleta-lista"
+        aria-autocomplete="list"
+        [attr.aria-activedescendant]="resultados().length ? idOpcao(ativo()) : null"
+        aria-label="Buscar aulas, termos, ferramentas ou páginas"
+        placeholder="Buscar aulas, termos, ferramentas…"
+        autocomplete="off"
+        spellcheck="false"
+        [value]="busca()"
+        (input)="digitar($any($event.target).value)"
+        (keydown)="teclas($event)"
+      />
+      <kbd>Esc</kbd>
+    </div>
+
+    <ul id="paleta-lista" class="lista" role="listbox" aria-label="Resultados">
+      @for (c of resultados(); track c.grupo + c.rotulo; let i = $index) {
+        @if (iniciaGrupo(i)) {
+          <li class="grupo" role="presentation">{{ c.grupo }}</li>
+        }
+        <li
+          role="option"
+          [id]="idOpcao(i)"
+          [attr.aria-selected]="i === ativo()"
+          [class.ativo]="i === ativo()"
+          (click)="executar(c)"
+          (mousemove)="ativo.set(i)"
+        >
+          <span class="rotulo">{{ c.rotulo }}</span>
+          @if (c.detalhe) {
+            <span class="detalhe">{{ c.detalhe }}</span>
+          }
+        </li>
+      } @empty {
+        <li class="vazio" role="presentation">Nada encontrado para “{{ busca() }}”.</li>
+      }
+    </ul>
+
+    <p class="rodape" aria-hidden="true">
+      <span><kbd>↑</kbd> <kbd>↓</kbd> navegar</span>
+      <span><kbd>Enter</kbd> abrir</span>
+      <span><kbd>Ctrl</kbd> <kbd>K</kbd> de qualquer página</span>
+    </p>
+  </div>
+</dialog>
