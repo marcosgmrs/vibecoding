@@ -1,0 +1,21 @@
+# Tarefa agendada, no estilo dos coletores semanais da OPI API: toda segunda o
+# GitHub Actions confere se os links externos (ferramentas e aulas) ainda respondem.
+# Link quebrado faz o job falhar, e o GitHub avisa por e-mail.
+
+name: Verificar links (semanal)
+
+on:
+  schedule:
+    - cron: "17 9 * * 1"     # segunda-feira, 09:17 UTC (06:17 em Brasília)
+  workflow_dispatch: {}       # disparo manual pela aba Actions
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Conferir links externos
+        run: node scripts/verificar-links.mjs
