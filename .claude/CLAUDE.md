@@ -1,55 +1,52 @@
+# Vibe Coding · instruções para agentes
 
-You are an expert in TypeScript, Angular, and scalable web application development. You write functional, maintainable, performant, and accessible code following Angular and TypeScript best practices.
+Site educacional em português sobre criar apps com IA. Angular 22 (standalone, signals, zoneless),
+publicado na Vercel em https://vibecoding.os.eti.br. Contexto completo em `docs/PROGRESSO.md`;
+técnicas em `docs/TECNICAS.md`; marca e cores em `docs/IDENTIDADE.md`.
 
-## TypeScript Best Practices
+## Comandos
 
-- Use strict type checking
-- Prefer type inference when the type is obvious
-- Avoid the `any` type; use `unknown` when type is uncertain
+- `npm start`: servidor local em http://localhost:4200
+- `npm test`: Vitest (serviços, middleware e o contrato do conteúdo)
+- `npx ng build`: build de produção em `dist/`
+- `node scripts/verificar-links.mjs`: confere links externos (precisa de internet aberta)
 
-## Angular Best Practices
+## Onde as coisas ficam
 
-- Always use standalone components over NgModules
-- Must NOT set `standalone: true` inside Angular decorators. It's the default in Angular v20+.
-- Use signals for state management
-- Implement lazy loading for feature routes
-- Do NOT use the `@HostBinding` and `@HostListener` decorators. Put host bindings inside the `host` object of the `@Component` or `@Directive` decorator instead
-- Use `NgOptimizedImage` for all static images.
-  - `NgOptimizedImage` does not work for inline base64 images.
+- Conteúdo das aulas: `src/app/dados/curso.data.ts` (dados puros, sem imports do Angular; o
+  middleware também lê este arquivo)
+- Ferramentas: `src/app/dados/ferramentas.data.ts`
+- Glossário: `public/assets/glossario.json`
+- Middleware da Vercel: `middleware.ts` → lógica em `src/borda/borda.ts`
+- Tokens de cor e o estilo `.prosa` das aulas: `src/styles.css`
 
-## Accessibility Requirements
+## Regras de conteúdo
 
-- It MUST pass all AXE checks.
-- It MUST follow all WCAG AA minimums, including focus management, color contrast, and ARIA attributes.
+- Português do Brasil, tom direto e didático. Sem emojis como ícones.
+- HTML das aulas só com: h2, h3, p, ul, ol, li, strong, em, code, pre, blockquote, span, br, a.
+- Ids das aulas seguem `módulo-posição` (4-1, 4-2...). `aiTip` no formato `Peça à IA: "..."`.
+- Depois de mexer em conteúdo, rode `npm test`: os testes dizem o que corrigir.
 
-### Components
+## TypeScript e Angular
 
-- Keep components small and focused on a single responsibility
-- Use `input()` and `output()` functions instead of decorators
-- Use `computed()` for derived state
-- Set `changeDetection: ChangeDetectionStrategy.OnPush` in `@Component` decorator
-- Prefer inline templates for small components
-- Prefer Reactive forms instead of Template-driven ones
-- Do NOT use `ngClass`, use `class` bindings instead
-- Do NOT use `ngStyle`, use `style` bindings instead
-- When using external templates/styles, use paths relative to the component TS file.
+- Tipagem estrita; evite `any` (use `unknown`).
+- Componentes standalone; NÃO declarar `standalone: true` (é o padrão).
+- OnPush é o padrão no Angular 22: não precisa declarar `changeDetection`.
+- Estado com `signal()`, derivados com `computed()`; nunca `mutate`, use `set`/`update`.
+- `input()`/`output()` em vez de decorators; `inject()` em vez de construtor.
+- Eventos de host no objeto `host` do decorator, nunca `@HostListener`/`@HostBinding`.
+- Controle de fluxo nativo (`@if`, `@for`, `@switch`); bindings de `class`/`style`, nunca `ngClass`/`ngStyle`.
+- Rotas sempre com `loadComponent` (lazy loading) e `title`.
+- Serviços com `providedIn: 'root'` e uma responsabilidade só.
 
-## State Management
+## Acessibilidade (obrigatório)
 
-- Use signals for local component state
-- Use `computed()` for derived state
-- Keep state transformations pure and predictable
-- Do NOT use `mutate` on signals, use `update` or `set` instead
+- Passar no axe e na WCAG AA: contraste (ver tabela em `docs/IDENTIDADE.md`), foco visível,
+  tudo funcionando por teclado, rótulos em campos, `aria-*` corretos.
+- Preferir elementos nativos (`<button>`, `<dialog>`, `<label>`, `<dl>`).
+- Testar nos dois temas e com alto contraste.
 
-## Templates
+## Segurança
 
-- Keep templates simple and avoid complex logic
-- Use native control flow (`@if`, `@for`, `@switch`) instead of `*ngIf`, `*ngFor`, `*ngSwitch`
-- Use the async pipe to handle observables
-- Do not assume globals like (`new Date()`) are available.
-
-## Services
-
-- Design services around a single responsibility
-- Use the `providedIn: 'root'` option for singleton services
-- Use the `inject()` function instead of constructor injection
+- A CSP do `vercel.json` proíbe script inline: nada de `<script>` no `index.html` além de arquivos.
+- Nenhum segredo no código do front-end.
