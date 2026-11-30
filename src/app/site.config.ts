@@ -1,5 +1,5 @@
 // Dados do site usados em mais de um lugar (cabeçalho, rodapé, páginas).
-// O middleware.ts e o index.html repetem o domínio: ao mudar aqui, mude lá também.
+// src/borda/borda.ts e o index.html repetem o domínio: ao mudar aqui, mude lá também.
 export const SITE = {
   nome: 'Vibe Coding',
   dominio: 'vibecoding.os.eti.br',

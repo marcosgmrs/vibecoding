@@ -21,6 +21,8 @@ jobs:
           cache: npm
       - name: Instalar dependências
         run: npm ci
+      - name: Middleware gerado está em dia com src/borda/borda.ts
+        run: npm run middleware -- --conferir
       - name: Build de produção
         run: npx ng build
       - name: Testes

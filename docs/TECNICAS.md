@@ -14,7 +14,7 @@ src/
     components/   peças reaproveitadas: trilha (breadcrumb), prompt, aviso de concluído
     pages/        uma pasta por rota, carregada sob demanda (lazy loading)
   borda/          lógica do middleware da Vercel (prévias, curl, sitemap)
-middleware.ts     entrada do middleware (só chama src/borda)
+middleware.js     GERADO de src/borda por `npm run middleware` (não editar)
 public/           arquivos servidos como estão: glossário, ícones, preferencias.js
 ```
 
@@ -65,7 +65,7 @@ encapsulamento do componente, então assim não precisamos de `::ng-deep`.
 - Eventos de documento no `host` do componente, não em `@HostListener`.
 - Auditado com **axe-core** (Playwright) nos dois temas: zero violações.
 
-## 7. Middleware da Vercel (`middleware.ts` → `src/borda/borda.ts`)
+## 7. Middleware da Vercel (`src/borda/borda.ts` → `middleware.js`)
 
 | Quem pede | O que recebe |
 |---|---|
@@ -75,6 +75,11 @@ encapsulamento do componente, então assim não precisamos de `::ng-deep`.
 | qualquer um em `/sitemap.xml` | sitemap gerado dos dados |
 
 Google e Bing ficam de fora da prévia: eles executam JavaScript e devem ver a página real.
+
+**Lição aprendida em produção:** no runtime Node.js, a Vercel não empacota o middleware; ela só
+tira os tipos do TypeScript. Um `import` de outro arquivo quebrou o site inteiro na primeira
+publicação (erro 500 em `/`). Por isso o `middleware.js` é **gerado** com o esbuild, já com tudo
+dentro, e o `package.json` tem `"type": "module"`. O CI confere se o arquivo gerado está em dia.
 
 ## 8. Testes como contrato
 

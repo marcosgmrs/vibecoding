@@ -1,5 +1,6 @@
 // =====================================================================
-//  Lógica do middleware da Vercel (o arquivo de entrada é /middleware.ts).
+//  Lógica do middleware da Vercel. O /middleware.js da raiz é GERADO a partir
+//  daqui por `npm run middleware` (a Vercel não empacota imports no runtime Node.js).
 //  Fica dentro de src/ para os testes (borda.spec.ts) alcançarem.
 //
 //  Junta três ideias de outros projetos:

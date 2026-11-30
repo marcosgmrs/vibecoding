@@ -17,7 +17,8 @@ técnicas em `docs/TECNICAS.md`; marca e cores em `docs/IDENTIDADE.md`.
   middleware também lê este arquivo)
 - Ferramentas: `src/app/dados/ferramentas.data.ts`
 - Glossário: `public/assets/glossario.json`
-- Middleware da Vercel: `middleware.ts` → lógica em `src/borda/borda.ts`
+- Middleware da Vercel: lógica em `src/borda/borda.ts`; o `middleware.js` da raiz é GERADO
+  com `npm run middleware` (nunca edite à mão; o CI confere se está em dia)
 - Tokens de cor e o estilo `.prosa` das aulas: `src/styles.css`
 
 ## Regras de conteúdo

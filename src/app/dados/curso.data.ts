@@ -2,7 +2,7 @@
 //  Conteúdo do curso: módulos e aulas.
 //
 //  Arquivo de DADOS PUROS (sem imports do Angular) de propósito: além do
-//  site, ele é lido pelo middleware.ts da Vercel (prévia das aulas nas redes
+//  site, ele é lido pelo middleware da Vercel (src/borda) (prévia das aulas nas redes
 //  sociais, `curl` no terminal e sitemap.xml). Os testes em curso.data.spec.ts
 //  funcionam como o "contrato" deste arquivo, no estilo da OPI API.
 //
